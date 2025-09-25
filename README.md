@@ -10,6 +10,8 @@ File "31-System Diagram.puml" contains UML script for the task "3. System Diagra
 
 File "4-Backlog Task.md" Optional Bonus "4. Backlog Task"
 
+File "41-Backlog Task.pdf" Optional Bonus "4. Backlog Task"
+
 File "5-Postman collection.json" contains task "Optional Bonus -> Postman collection"
 
 File "51-Potential future improvements.pdf" contains task "Optional Bonus -> Potential future improvements"
