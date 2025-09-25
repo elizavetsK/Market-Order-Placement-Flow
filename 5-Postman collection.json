@@ -1,0 +1,654 @@
+{
+	"info": {
+		"_postman_id": "89f268c3-16a8-4ab8-81c4-e16641c2f1ea",
+		"name": "Orders",
+		"description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48735317",
+		"_collection_link": "https://kochurov-ioan-8635497.postman.co/workspace/853c1efa-df92-47ce-881d-44559ede091d/collection/48735317-89f268c3-16a8-4ab8-81c4-e16641c2f1ea?action=share&source=collection_link&creator=48735317"
+	},
+	"item": [
+		{
+			"name": "Success",
+			"item": [
+				{
+					"name": "Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successful POST request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"packages": {},
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "userId",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "authToken",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "appGuid",
+								"value": "1212",
+								"type": "text"
+							},
+							{
+								"key": "contentType",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "deviceType",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lng\": \"eng\",\n  \"assetId\": 1234512345,\n  \"orderTypeId\": 1,\n  \"assetCount\": 3,\n  \"userAccountId\": 664521,\n  \"operationType\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://tradingPlatform.swagger.io/api/v1/orderData/orders",
+							"protocol": "https",
+							"host": [
+								"tradingPlatform",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orderData",
+								"orders"
+							]
+						},
+						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Negative",
+			"item": [
+				{
+					"name": "Error assetId is missing",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"400 Bad Request if assetId is missing\", function () {",
+									"    pm.response.to.have.status(400);",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.message).to.include(\"assetId\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "userId",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "authToken",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "appGuid",
+								"value": "1212",
+								"type": "text"
+							},
+							{
+								"key": "contentType",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "deviceType",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lng\": \"eng\",\n  \"orderTypeId\": 1,\n  \"assetCount\": 3,\n  \"userAccountId\": 664521,\n  \"operationType\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://tradingPlatform.swagger.io/api/v1/orderData/orders",
+							"protocol": "https",
+							"host": [
+								"tradingPlatform",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orderData",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error assetCount is string",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"400 Bad Request if assetCount is string\", function () {",
+									"    pm.response.to.have.status(400);",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.message).to.include(\"assetCount\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "userId",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "authToken",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "appGuid",
+								"value": "1212",
+								"type": "text"
+							},
+							{
+								"key": "contentType",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "deviceType",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lng\": \"eng\",\n  \"assetId\": 1234512345,\n  \"orderTypeId\": 1,\n  \"assetCount\": \"3\",\n  \"userAccountId\": 664521,\n  \"operationType\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://tradingPlatform.swagger.io/api/v1/orderData/orders",
+							"protocol": "https",
+							"host": [
+								"tradingPlatform",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orderData",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error assetCount is negative",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"400 Bad Request if assetCount is negative\", function () {",
+									"    pm.response.to.have.status(400);",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.message).to.include(\"assetCount\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "userId",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "authToken",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "appGuid",
+								"value": "1212",
+								"type": "text"
+							},
+							{
+								"key": "contentType",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "deviceType",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lng\": \"eng\",\n  \"assetId\": 1234512345,\n  \"orderTypeId\": 1,\n  \"assetCount\": -10,\n  \"userAccountId\": 664521,\n  \"operationType\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://tradingPlatform.swagger.io/api/v1/orderData/orders",
+							"protocol": "https",
+							"host": [
+								"tradingPlatform",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orderData",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error assetId does not exist",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"404 Not Found if assetId does not exist\", function () {",
+									"    pm.response.to.have.status(404);",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.message).to.include(\"not found\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "userId",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "authToken",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "appGuid",
+								"value": "1212",
+								"type": "text"
+							},
+							{
+								"key": "contentType",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "deviceType",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lng\": \"eng\",\n  \"assetId\": 999999999999,\n  \"orderTypeId\": 1,\n  \"assetCount\": 1,\n  \"userAccountId\": 664521,\n  \"operationType\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://tradingPlatform.swagger.io/api/v1/orderData/orders",
+							"protocol": "https",
+							"host": [
+								"tradingPlatform",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orderData",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error operationType is forbidden",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"400 Bad Request if assetCount is negative\", function () {",
+									"    pm.response.to.have.status(400);",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.message).to.include(\"assetCount\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "userId",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "authToken",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "appGuid",
+								"value": "1212",
+								"type": "text"
+							},
+							{
+								"key": "contentType",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "deviceType",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lng\": \"eng\",\n  \"assetId\": 1234512345,\n  \"orderTypeId\": 1,\n  \"assetCount\": -10,\n  \"userAccountId\": 664521,\n  \"operationType\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://tradingPlatform.swagger.io/api/v1/orderData/orders",
+							"protocol": "https",
+							"host": [
+								"tradingPlatform",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orderData",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error authToken is missing",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"401 Unauthorized if authToken is missing\", function () {",
+									"    pm.response.to.have.status(419);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "userId",
+								"value": "1",
+								"type": "text"
+							},
+							{
+								"key": "appGuid",
+								"value": "1212",
+								"type": "text"
+							},
+							{
+								"key": "contentType",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "deviceType",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lng\": \"eng\",\n  \"assetId\": 1234512345,\n  \"orderTypeId\": 1,\n  \"assetCount\": 3,\n  \"userAccountId\": 664521,\n  \"operationType\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://tradingPlatform.swagger.io/api/v1/orderData/orders",
+							"protocol": "https",
+							"host": [
+								"tradingPlatform",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orderData",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

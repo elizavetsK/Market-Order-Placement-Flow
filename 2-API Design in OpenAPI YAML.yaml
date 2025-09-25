@@ -1,0 +1,127 @@
+openapi: 3.0.1
+info:
+  title: Swagger - Placing an order
+  description: Market Order Placement Flow
+  version: 1.0.1
+servers:
+  - url: https://tradingPlatform.swagger.io/api/v1
+tags:
+  - name: orderData
+    description: Order placement data.
+paths:
+  /orderData/orders:
+    post:
+      tags:
+        - orderData
+      description: The process of order placement
+      parameters:
+        - in: header
+          name: userId
+          schema:
+            type: integer
+          required: true
+        - in: header
+          name: authToken
+          schema:
+            type: string
+          required: true
+        - in: header
+          name: appGuid
+          schema:
+            type: string
+          required: true
+        - in: header
+          name: contentType
+          schema:
+            type: string
+          required: true
+        - in: header
+          name: deviceType
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderRequest"    
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataObject'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  
+components:
+  schemas:
+    OrderRequest:
+      type: object
+      properties:
+        lng:
+          type: string
+          example: "eng"
+        assetId:
+          type: integer
+          format: int64
+          example: 1234512345
+        orderTypeId:
+          type: integer
+          format: int32
+          example: 1
+          description: Type of order (1 - Market order)
+        assetCount:
+          type: integer
+          format: int32
+          example: 3
+        userAccountId:
+          type: integer
+          format: int64
+          example: 664521
+        operationType:
+          type: integer
+          format: int32
+          example: 1
+          description: Direction (1 - buying, 2 selling)
+    DataObject:
+      type: object
+      properties:
+        transactionId:
+          type: integer
+          format: int64
+          example: 123456
+    ErrorResponse:
+      type: object
+      properties:
+        errCode:
+          type: integer
+          format: int32
+          example: 123
+        message:
+          type: string
+          example: "error"
