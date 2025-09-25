@@ -4,7 +4,7 @@ File "1-Requirements.pdf" contains task "1. User Stories + Requirements"
 
 File "2-API Design in OpenAPI YAML.yaml" contains task "2. API Design in OpenAPI YAML"
 
-File "3-System Diagram.pdf" contains image for the task "3. System Diagram"
+File "3-System Diagram.PNG" contains image for the task "3. System Diagram"
 
 File "31-System Diagram.puml" contains UML script for the task "3. System Diagram"
 
